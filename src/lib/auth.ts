@@ -46,8 +46,15 @@ export async function isAdminAuthenticated(): Promise<boolean> {
   }
 }
 
-export function verifyAdminPassword(password: string): boolean {
-  const expected = process.env.ADMIN_PASSWORD;
-  if (!expected) return false;
-  return password === expected;
+export function verifyAdminCredentials(
+  email: string,
+  password: string
+): boolean {
+  const expectedEmail = process.env.ADMIN_EMAIL;
+  const expectedPassword = process.env.ADMIN_PASSWORD;
+  if (!expectedEmail || !expectedPassword) return false;
+  return (
+    email.trim().toLowerCase() === expectedEmail.trim().toLowerCase() &&
+    password === expectedPassword
+  );
 }

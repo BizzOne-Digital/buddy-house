@@ -32,3 +32,44 @@ node scripts/scrape-menu.mjs
 ## Stripe webhook (production)
 
 Point Stripe to `POST /api/webhooks/stripe` and set `STRIPE_WEBHOOK_SECRET`.
+
+## Production
+
+### Build (verified)
+
+```bash
+npm install
+npm run build
+npm run start
+```
+
+`npm run build` completed successfully — app runs on port **3000** with `npm run start`.
+
+### Environment variables (hosting dashboard)
+
+Set the same variables as `.env.local` on your host (Vercel, Railway, VPS, etc.):
+
+| Variable | Required | Notes |
+|----------|----------|--------|
+| `MONGODB_URI` | Yes | MongoDB Atlas connection string |
+| `ADMIN_EMAIL` | Yes | Admin login email |
+| `ADMIN_PASSWORD` | Yes | Change from default before go-live |
+| `ADMIN_AUTH_SECRET` | Yes | Long random string (32+ chars) |
+| `NEXT_PUBLIC_SITE_URL` | Yes | **Production URL**, e.g. `https://yourdomain.com` |
+| `STRIPE_SECRET_KEY` | For live pay | Omit for demo checkout (orders auto-marked paid) |
+| `STRIPE_WEBHOOK_SECRET` | With Stripe | Webhook URL: `https://yourdomain.com/api/webhooks/stripe` |
+
+### Before go-live checklist
+
+1. `public/notification.mp3` — admin new-order sound
+2. `NEXT_PUBLIC_SITE_URL` — must match your live domain (Stripe redirects)
+3. MongoDB Atlas **Network Access** — allow your host IPs or `0.0.0.0/0` (Atlas only)
+4. Strong `ADMIN_PASSWORD` and unique `ADMIN_AUTH_SECRET`
+5. Optional: `npm run seed` once against production DB for menu snapshot (not required for store; menu is in `src/data/menu.json`)
+
+### Deploy (Vercel example)
+
+1. Import repo / folder `buddy-house`
+2. Framework: Next.js
+3. Add all env vars above
+4. Deploy — build command: `npm run build`, output: Next.js default

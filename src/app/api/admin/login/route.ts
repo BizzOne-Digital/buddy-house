@@ -1,14 +1,21 @@
 import { NextResponse } from "next/server";
 import {
   createAdminSession,
-  verifyAdminPassword,
+  verifyAdminCredentials,
 } from "@/lib/auth";
 
 export async function POST(request: Request) {
-  const { password } = (await request.json()) as { password?: string };
+  const { email, password } = (await request.json()) as {
+    email?: string;
+    password?: string;
+  };
 
-  if (!password || !verifyAdminPassword(password)) {
-    return NextResponse.json({ error: "Invalid password" }, { status: 401 });
+  if (
+    !email ||
+    !password ||
+    !verifyAdminCredentials(email, password)
+  ) {
+    return NextResponse.json({ error: "Invalid email or password" }, { status: 401 });
   }
 
   await createAdminSession();

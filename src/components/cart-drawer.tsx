@@ -68,7 +68,7 @@ export function CartDrawer() {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end">
+    <div className="fixed inset-0 z-50 flex h-[100dvh] max-h-[100dvh] w-full max-w-[100vw] justify-end overflow-hidden">
       <button
         type="button"
         className="absolute inset-0 bg-black/60"
@@ -78,7 +78,7 @@ export function CartDrawer() {
           setCheckoutOpen(false);
         }}
       />
-      <aside className="relative flex h-full w-full max-w-md flex-col bg-[#141414] shadow-2xl">
+      <aside className="relative flex h-full w-full max-w-md min-w-0 flex-col bg-[#141414] shadow-2xl pb-[env(safe-area-inset-bottom)]">
         <div className="flex items-center justify-between border-b border-white/10 px-4 py-4">
           <h2 className="text-lg font-bold">Your cart</h2>
           <button

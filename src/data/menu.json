@@ -1,8 +1,23 @@
 {
   "restaurant": {
     "name": "Buddy House Chinese Restaurant",
-    "logo": "https://app1.restolabs.com/sites/default/files/styles/logo_images/public/buddy_house_transparent.png?itok=1qWoZj3m",
-    "address": "2228 McAllister Ave "
+    "logo": "/logo.jpg",
+    "address": "2228 McAllister Ave, Port Coquitlam, BC",
+    "phone": "+16049418777",
+    "mapsUrl": "https://www.google.com/maps/place/Buddy+House/@49.2616255,-122.7785468,17z/data=!3m1!5s0x548678aca6850f85:0xd92933f6cafe990b!4m6!3m5!1s0x548679001120621d:0xfa8c67ed2a05b452!8m2!3d49.2616255!4d-122.7785468!16s%2Fg%2F11ypm727kk?entry=ttu",
+    "hours": [
+      { "day": "Saturday", "hours": "11 am – 9:30 pm" },
+      { "day": "Sunday", "hours": "11 am – 9:30 pm" },
+      {
+        "day": "Monday",
+        "hours": "11 am – 9:30 pm",
+        "note": "Hours may differ on Thanksgiving"
+      },
+      { "day": "Tuesday", "hours": "11 am – 9:30 pm" },
+      { "day": "Wednesday", "hours": "11 am – 9:30 pm" },
+      { "day": "Thursday", "hours": "11 am – 9:30 pm" },
+      { "day": "Friday", "hours": "11 am – 9:30 pm" }
+    ]
   },
   "categories": [
     {
@@ -15,112 +30,112 @@
           "name": "1. Vegetable Spring Rolls 春卷",
           "description": "",
           "price": 7.25,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Vegetable%20Spring%20Rolls.jpeg?itok=F2kmXquR"
+          "image": "/menu/1401501.jpg"
         },
         {
           "id": "1401510",
           "name": "2. Prawn Crackers 炸虾片",
           "description": "",
           "price": 15.13,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Prawn%20Crackers%20%E7%82%B8%E8%99%BE%E7%89%87.png?itok=0inJaODw"
+          "image": "/menu/1401510.png"
         },
         {
           "id": "1402092",
           "name": "Crispy Squid Tentacles 生炸鱿鱼须",
           "description": "",
           "price": 16.93,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Crispy%20Squid%20Tentacles%20%E7%94%9F%E7%82%B8%E9%B1%BF%E9%B1%BC%E9%A1%BB_0.png?itok=myMbrsoJ"
+          "image": "/menu/1402092.png"
         },
         {
           "id": "1401498",
           "name": "3. Fish & Chips 炸魚 & 薯条",
           "description": "",
           "price": 21.18,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/3.%20Fish%20%26%20Chips%20%E7%82%B8%E9%AD%9A%20%26%20%E8%96%AF%E6%9D%A1_0.png?itok=AKYVCkEZ"
+          "image": "/menu/1401498.png"
         },
         {
           "id": "1401499",
           "name": "4. Fries with Ketchup 炸薯条",
           "description": "",
           "price": 12.09,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Fries%20With%20Ketchup.jpeg?itok=A0tzFp1G"
+          "image": "/menu/1401499.jpg"
         },
         {
           "id": "1401500",
           "name": "6. Popcorn Chicken 盐酥鸡",
           "description": "",
           "price": 16.34,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/6.%20Popcorn%20Chicken%20%E7%9B%90%E9%85%A5%E9%B8%A1_0.jpeg?itok=rAawkks_"
+          "image": "/menu/1401500.jpg"
         },
         {
           "id": "1402097",
           "name": "Deep Fried Chicken Wings 炸鸡翅",
           "description": "",
           "price": 16.34,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Deep%20Fried%20Chicken%20Wings%20%E7%82%B8%E9%B8%A1%E7%BF%85_0.png?itok=_tc7hC7u"
+          "image": "/menu/1402097.png"
         },
         {
           "id": "1401502",
           "name": "Deep Fried Pork Wonton (12) 炸猪肉云吞",
           "description": "",
           "price": 13.3,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/7.%20Deep%20Fried%20Wontons%20%E7%82%B8%E4%BA%91%E5%90%9E.jpeg?itok=fbRfSjr6"
+          "image": "/menu/1401502.jpg"
         },
         {
           "id": "1402100",
           "name": "Wonton in Chili Oil (10) 红油抄手",
           "description": "",
           "price": 14.51,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Wonton%20in%20Chili-oil.jpeg?itok=wcQ9EBfN"
+          "image": "/menu/1402100.jpg"
         },
         {
           "id": "1401505",
           "name": "9. Pan-Fried Pork Dumplings (12 pcs) 煎猪锅贴",
           "description": "",
           "price": 21.77,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/9.%20Pan-Fried%20Pork%20Dumplings%20%2812%20pcs%29%20%E7%85%8E%E7%8C%AA%E9%94%85%E8%B4%B4_0.jpg?itok=x_2Lqu9v"
+          "image": "/menu/1401505.jpg"
         },
         {
           "id": "1401507",
           "name": "9. Pan-Fried Chicken Dumplings (12 pcs) 煎鸡锅贴",
           "description": "",
           "price": 21.77,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/9.%20Pan-Fried%20Chicken%20Dumplings%20%2812%20pcs%29%20%E7%85%8E%E9%B8%A1%E9%94%85%E8%B4%B4_0.png?itok=MuSyZozG"
+          "image": "/menu/1401507.png"
         },
         {
           "id": "1401503",
           "name": "10. Crispy Pork Dumplings (12 pcs) 香脆猪锅贴",
           "description": "",
           "price": 21.77,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Crispy%20Pork%20Dumplings.jpeg?itok=x4E53C_t"
+          "image": "/menu/1401503.jpg"
         },
         {
           "id": "1401506",
           "name": "10. Crispy Chicken Dumplings (12 pcs) 香脆鸡锅贴",
           "description": "",
           "price": 21.77,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/10.%20Crispy%20Chicken%20Dumplings%20%2812%20pcs%29%20%E9%A6%99%E8%84%86%E9%B8%A1%E9%94%85%E8%B4%B4_0.png?itok=0MhHro6C"
+          "image": "/menu/1401506.png"
         },
         {
           "id": "1401508",
           "name": "11. Lettuce Wrap with Beef 牛肉生菜包",
           "description": "",
           "price": 27.82,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/11.%20Lettuce%20Wrap%20with%20Beef%20%E7%89%9B%E8%82%89%E7%94%9F%E8%8F%9C%E5%8C%85_1.png?itok=w1NUeyZG"
+          "image": "/menu/1401508.png"
         },
         {
           "id": "1401497",
           "name": "11. Lettuce Wrap with Pork 豬肉生菜包",
           "description": "",
           "price": 27.82,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/11.%20Lettuce%20Wrap%20with%20Pork%20%E8%B1%AC%E8%82%89%E7%94%9F%E8%8F%9C%E5%8C%85_0.jpg?itok=XA_KChI4"
+          "image": "/menu/1401497.jpg"
         },
         {
           "id": "1401509",
           "name": "11. Lettuce Wrap with Chicken 鸡肉生菜包",
           "description": "",
           "price": 27.82,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Lettuce%20Wrap%20With%20Chicken.jpeg?itok=yc_dobXc"
+          "image": "/menu/1401509.jpg"
         }
       ]
     },
@@ -134,49 +149,49 @@
           "name": "12. Wonton Soup 馄饨汤",
           "description": "",
           "price": 15.72,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/12.%20Wonton%20Soup%20%E9%A6%84%E9%A5%A8%E6%B1%A4_0.png?itok=6BnQ8CkM"
+          "image": "/menu/1401582.png"
         },
         {
           "id": "1401586",
           "name": "13. Wor Wonton Soup 窝云吞汤",
           "description": "",
           "price": 20.56,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/13.%20Wor%20Wonton%20Soup%20%E7%AA%9D%E4%BA%91%E5%90%9E%E6%B1%A4_0.png?itok=Vam3yJLe"
+          "image": "/menu/1401586.png"
         },
         {
           "id": "1402105",
           "name": "Wonton Noodles Soup 云吞汤面 (8)",
           "description": "",
           "price": 18.14,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Wonton%20Noodles%20Soup%20%E4%BA%91%E5%90%9E%E6%B1%A4%E9%9D%A2%20%288%29_0.png?itok=DwzvlJ6G"
+          "image": "/menu/1402105.png"
         },
         {
           "id": "1401585",
           "name": "14. Hot & Sour Soup with Chicken 鸡丝酸辣汤",
           "description": "",
           "price": 15.72,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Hot%20%26%20Sour%20Soup.jpeg?itok=yeU9laQ9"
+          "image": "/menu/1401585.jpg"
         },
         {
           "id": "1401583",
           "name": "15. Egg Swirl & Tomato Soup 西红柿鸡蛋汤",
           "description": "",
           "price": 15.72,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/15.%20Egg%20Swirl%20%26%20Tomato%20Soup%20%E8%A5%BF%E7%BA%A2%E6%9F%BF%E9%B8%A1%E8%9B%8B%E6%B1%A4_0.png?itok=GpyxGD1t"
+          "image": "/menu/1401583.png"
         },
         {
           "id": "1401584",
           "name": "16. Chicken with Sweet Corn Thick Soup 鸡肉粟米羹",
           "description": "",
           "price": 15.72,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/16.%20Chicken%20with%20Sweet%20Corn%20Thick%20Soup%20%E9%B8%A1%E8%82%89%E7%B2%9F%E7%B1%B3%E7%BE%B9_0.png?itok=2HazMAWr"
+          "image": "/menu/1401584.png"
         },
         {
           "id": "1401587",
           "name": "17. Fish Maws & Seafood Thick Soup 海鲜鱼肚羹",
           "description": "Shrimp, fish, pork.",
           "price": 20.56,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/17.%20Fish%20Maws%20%26%20Seafood%20Thick%20Soup%20%E6%B5%B7%E9%B2%9C%E9%B1%BC%E8%82%9A%E7%BE%B9_1.png?itok=p76jVfRC"
+          "image": "/menu/1401587.png"
         }
       ]
     },
@@ -190,21 +205,21 @@
           "name": "18. Ginger Beef 姜汁牛肉丝",
           "description": "",
           "price": 27.82,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Ginger%20Beef.jpeg?itok=29jEaQsj"
+          "image": "/menu/1401453.jpg"
         },
         {
           "id": "1401455",
           "name": "24. Beef with Green Beans in Black Bean Sauce 豉汁四季豆牛肉",
           "description": "",
           "price": 28.44,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Beef%20with%20Green%20Bean%20in%20Black%20Bean%20Sauce.jpeg?itok=oNsioVY1"
+          "image": "/menu/1401455.jpg"
         },
         {
           "id": "1401452",
           "name": "27. Pan-Fried Beef with Broccoli 百家利牛肉",
           "description": "",
           "price": 27.23,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Pan%20Fried%20Beef%20W.%20Broccoli.jpeg?itok=Ai8GKM52"
+          "image": "/menu/1401452.jpg"
         }
       ]
     },
@@ -218,14 +233,14 @@
           "name": "32. Honey Garlic Deep-Fried Chicken Wings 蜜汁鸡翅",
           "description": "",
           "price": 26.02,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Deep%20Fried%20Honey%20Garlic%20Chicken.jpeg?itok=6jvD7tzU"
+          "image": "/menu/1401487.jpg"
         },
         {
           "id": "1402110",
           "name": "Satay Boneless Chicken 沙爹鸡",
           "description": "",
           "price": 25.4,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Satay%20Boneless%20Chicken%20%E6%B2%99%E7%88%B9%E9%B8%A1_0.png?itok=x1r9IqjU"
+          "image": "/menu/1402110.png"
         }
       ]
     },
@@ -239,7 +254,7 @@
           "name": "51. Pineapple Sweet & Sour Boneless Pork 菠萝咕噜肉",
           "description": "",
           "price": 24.81,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/WhatsApp%20Image%202026-06-29%20at%2000.40.22.jpeg?itok=3RmRRPXe"
+          "image": "/menu/1401464.jpg"
         }
       ]
     },
@@ -253,42 +268,42 @@
           "name": "Salt & Pepper Deep Fish Fillets 椒盐斑块",
           "description": "",
           "price": 27.23,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Salt%20%26%20Pepper%20Deep%20Fish%20Fillets%20%E6%A4%92%E7%9B%90%E6%96%91%E5%9D%97_0.png?itok=cYnVptP8"
+          "image": "/menu/1402117.png"
         },
         {
           "id": "1402118",
           "name": "Sweet & Sour Deep Fried Fish 咕噜斑块",
           "description": "",
           "price": 27.23,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Sweet%20%26%20Sour%20Deep%20Fried%20Fish%20%E5%92%95%E5%99%9C%E6%96%91%E5%9D%97_0.png?itok=n758j3_3"
+          "image": "/menu/1402118.png"
         },
         {
           "id": "1402119",
           "name": "Deep Fried Spicy Silver Fish 椒盐白饭鱼",
           "description": "",
           "price": 31.45,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Deep%20Fried%20Spicy%20Silver%20Fish%20%E6%A4%92%E7%9B%90%E7%99%BD%E9%A5%AD%E9%B1%BC.png?itok=UcCNa-RJ"
+          "image": "/menu/1402119.png"
         },
         {
           "id": "1402120",
           "name": "Sauteed Clams in Black Bean Sauce 鼓汁炒蚬",
           "description": "",
           "price": 30.86,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Sauteed%20Clams%20in%20Black%20Bean%20Sauce%20%E9%BC%93%E6%B1%81%E7%82%92%E8%9A%AC_0.png?itok=Is0uBxGQ"
+          "image": "/menu/1402120.png"
         },
         {
           "id": "1402121",
           "name": "Prawns with Scrambled Eggs 滑蛋虾球",
           "description": "",
           "price": 28.44,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Prawns%20with%20Scrambled%20Eggs%20%E6%BB%91%E8%9B%8B%E8%99%BE%E7%90%83_1.png?itok=oCkDsxgo"
+          "image": "/menu/1402121.png"
         },
         {
           "id": "1402122",
           "name": "Seafood with Seasonal Vegetables 时蔬三鲜",
           "description": "",
           "price": 29.03,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Seafood%20with%20Seasonal%20Vegetables%20%E6%97%B6%E8%94%AC%E4%B8%89%E9%B2%9C_0.png?itok=3nebIMlA"
+          "image": "/menu/1402122.png"
         }
       ]
     },
@@ -302,42 +317,42 @@
           "name": "74. Tofu with Seafood & BBQ Pork Hot Pot 八珍豆腐煲",
           "description": "",
           "price": 29.03,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Tofu%20W.%20Seafood%20%26%20BBQ%20Pork%20Hot%20Pot_0.jpeg?itok=D2K1saPd"
+          "image": "/menu/1401569.jpg"
         },
         {
           "id": "1401570",
           "name": "75. Eggplants with Minced Pork in Spicy Sauce Hot Pot 渔香茄子煲",
           "description": "",
           "price": 26.61,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Eggplants%20W.%20Minced%20Pork%20%26%20Egg%20Tofu%20in%20Spicy%20Sauce%20Hot%20Pot.jpeg?itok=YZDmrvNy"
+          "image": "/menu/1401570.jpg"
         },
         {
           "id": "1401568",
           "name": "76. Braised Cod Fillet with Tofu Hot Pot 斑腩豆腐煲",
           "description": "",
           "price": 27.82,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Braised%20Cod%20Fillet%20with%20Tofu%20Hot%20Pot.jpeg?itok=PCFdPTCu"
+          "image": "/menu/1401568.jpg"
         },
         {
           "id": "1401573",
           "name": "77. Prawns with Ginger & Onion Hot Pot 姜葱虾球煲",
           "description": "",
           "price": 29.03,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Prawns%20W.%20Ginger%20%26%20Onion%20Hot%20Pot.jpeg?itok=rBn97IJF"
+          "image": "/menu/1401573.jpg"
         },
         {
           "id": "1402123",
           "name": "Szechuan Beef Brisket Hot Pot 四川牛腩煲",
           "description": "",
           "price": 30.24,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Szechuan%20Beef%20Brisket%20Hot%20Pot%20%E5%9B%9B%E5%B7%9D%E7%89%9B%E8%85%A9%E7%85%B2_0.png?itok=-yUoKV_z"
+          "image": "/menu/1402123.png"
         },
         {
           "id": "1402124",
           "name": "Curry Beef Brisket Hot Pot 咖喱牛腩煲",
           "description": "",
           "price": 30.24,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Curry%20Beef%20Brisket%20Hot%20Pot%20%E5%92%96%E5%96%B1%E7%89%9B%E8%85%A9%E7%85%B2_0.png?itok=6SlqB2Jf"
+          "image": "/menu/1402124.png"
         }
       ]
     },
@@ -351,63 +366,63 @@
           "name": "Fried Yi Mein Chinese Mushroom 干烧伊面",
           "description": "",
           "price": 24.19,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Fried%20Yi%20Mein%20Chinese%20Mushroom%20%E5%B9%B2%E7%83%A7%E4%BC%8A%E9%9D%A2_1.png?itok=Ibvu5bD6"
+          "image": "/menu/1402125.png"
         },
         {
           "id": "1401438",
           "name": "89. Shanghai Style Thick Noodles 上海粗炒",
           "description": "Shrimp, BBQ pork.",
           "price": 24.19,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Shanghai%20Style%20Thick%20Noodles.jpeg?itok=pLgJV5Eg"
+          "image": "/menu/1401438.jpg"
         },
         {
           "id": "1401436",
           "name": "91. Singapore Style Rice Noodles 星洲炒米",
           "description": "Shrimp, BBQ pork.",
           "price": 22.98,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Singapore%20Style%20Rice%20Noodles.jpeg?itok=t_ato5tI"
+          "image": "/menu/1401436.jpg"
         },
         {
           "id": "1402126",
           "name": "Hometown Fried Rice Noodles 家乡炒米粉",
           "description": "",
           "price": 22.98,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Hometown%20Fried%20Rice%20Noodles%20%E5%AE%B6%E4%B9%A1%E7%82%92%E7%B1%B3%E7%B2%89_0.png?itok=N86l1MeS"
+          "image": "/menu/1402126.png"
         },
         {
           "id": "1401431",
           "name": "92. Chicken Chow Mein 鸡炒面 (软面)",
           "description": "",
           "price": 22.86,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Chicken%20Chow%20Mein.png?itok=smeDx8OB"
+          "image": "/menu/1401431.png"
         },
         {
           "id": "1401434",
           "name": "99. Chicken with Black Bean Crispy Noodles 豉汁鸡脆面",
           "description": "",
           "price": 24.19,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/99.%20Chicken%20with%20Black%20Bean%20Crispy%20Noodles%20%E8%B1%89%E6%B1%81%E9%B8%A1%E8%84%86%E9%9D%A2.jpg?itok=puhctIeq"
+          "image": "/menu/1401434.jpg"
         },
         {
           "id": "1402127",
           "name": "Fried Flat Rice Noodles with Curry 咖喱炒河",
           "description": "",
           "price": 24.19,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Fried%20Flat%20Rice%20Noodles%20with%20Curry%20%E5%92%96%E5%96%B1%E7%82%92%E6%B2%B3_0.png?itok=SN-qvwVf"
+          "image": "/menu/1402127.png"
         },
         {
           "id": "1401449",
           "name": "98. Chicken w/ Flat Rice Noodles & Black Bean 豉汁鸡河",
           "description": "",
           "price": 24.19,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/98.%20Beef%20or%20Chicken%20w%20Flat%20Rice%20Noodles%20%26%20Black%20Bean%20%E9%BC%93%E6%B1%81%E7%89%9B%20%20%E9%B8%A1%E6%B2%B3.png?itok=KW_0rZKp"
+          "image": "/menu/1401449.png"
         },
         {
           "id": "1401441",
           "name": "99. Beef or Chicken w/ Black Bean Crispy Noodle 鼓汁牛脆面",
           "description": "",
           "price": 25.4,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4593966/300_f66412a3d81adf23c7ec9b85e101690a.jpg?itok=O_1HS0CC"
+          "image": "/menu/1401441.jpg"
         }
       ]
     },
@@ -421,14 +436,14 @@
           "name": "100. House Special Fried Rice 招牌炒饭",
           "description": "Shrimp, BBQ pork, chicken.",
           "price": 24.19,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/House%20Special%20Fried%20Rice.jpeg?itok=uhB1-i49"
+          "image": "/menu/1401608.jpg"
         },
         {
           "id": "1401619",
           "name": "112. Ma-Po Tofu on Steamed Rice 麻婆豆腐烩饭",
           "description": "",
           "price": 22.98,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Ma-Po%20Tofu%20on%20Steamed%20Rice.jpeg?itok=sjOe3xxI"
+          "image": "/menu/1401619.jpg"
         }
       ]
     },
@@ -442,28 +457,28 @@
           "name": "Buddhist Feast of Vegetables 罗汉上素",
           "description": "",
           "price": 25.4,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Buddhist%20Feast%20of%20Vegetables%20%E7%BD%97%E6%B1%89%E4%B8%8A%E7%B4%A0_0.png?itok=20jDmWFH"
+          "image": "/menu/1402128.png"
         },
         {
           "id": "1402129",
           "name": "Gai Lan in Garlic Sauce 蒜蓉芥兰",
           "description": "",
           "price": 26.61,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Gai%20Lan%20in%20Garlic%20Sauce%20%E8%92%9C%E8%93%89%E8%8A%A5%E5%85%B0_0.png?itok=0aBoymcY"
+          "image": "/menu/1402129.png"
         },
         {
           "id": "1402130",
           "name": "Sichuan Style Green Bean 四川四季豆",
           "description": "",
           "price": 22.98,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Sichuan%20Style%20Green%20Bean%20%E5%9B%9B%E5%B7%9D%E5%9B%9B%E5%AD%A3%E8%B1%86.png?itok=ItpotFBC"
+          "image": "/menu/1402130.png"
         },
         {
           "id": "1402388",
           "name": "Sautéed Pea Leaves in Garlic Sauce 蒜蓉豆苗",
           "description": "",
           "price": 32.66,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Saut%C3%A9ed%20Pea%20Leaves%20in%20Garlic%20Sauce%20%E8%92%9C%E8%93%89%E8%B1%86%E8%8B%97_0.png?itok=zeQiT2GW"
+          "image": "/menu/1402388.png"
         }
       ]
     },
@@ -477,49 +492,49 @@
           "name": "135. House Special Chop Suey 招牌什碎",
           "description": "Shrimp, BBQ pork, chicken.",
           "price": 25.4,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/135.%20House%20Special%20Chop%20Suey%20%E6%8B%9B%E7%89%8C%E4%BB%80%E7%A2%8E_0.png?itok=UtzDWUva"
+          "image": "/menu/1401563.png"
         },
         {
           "id": "1401565",
           "name": "136. Mushroom Chop Suey 蘑菇什碎",
           "description": "",
           "price": 22.98,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/136.%20Mushroom%20Chop%20Suey%20%E8%98%91%E8%8F%87%E4%BB%80%E7%A2%8E_1.png?itok=fjs3YYY3"
+          "image": "/menu/1401565.png"
         },
         {
           "id": "1401562",
           "name": "137. Vegetable Chop Suey 素杂菜",
           "description": "",
           "price": 22.98,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/137.%20Vegetable%20Chop%20Suey%20%E7%B4%A0%E6%9D%82%E8%8F%9C_0.png?itok=XGtvB1FA"
+          "image": "/menu/1401562.png"
         },
         {
           "id": "1401564",
           "name": "138. Beef Chop Suey 牛肉什碎",
           "description": "",
           "price": 25.4,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/138.%20Beef%20Chop%20Suey%20%E7%89%9B%E8%82%89%E4%BB%80%E7%A2%8E_0.png?itok=owuhszOp"
+          "image": "/menu/1401564.png"
         },
         {
           "id": "1401560",
           "name": "139. Chicken Chop Suey 鸡杂菜",
           "description": "",
           "price": 22.98,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/139.%20Chicken%20Chop%20Suey%20%E9%B8%A1%E6%9D%82%E8%8F%9C_0.png?itok=mAjQaRud"
+          "image": "/menu/1401560.png"
         },
         {
           "id": "1401559",
           "name": "139. BBQ Pork Chop Suey 叉烧杂菜",
           "description": "",
           "price": 22.98,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/139.%20BBQ%20Pork%20Chop%20Suey%20%E5%8F%89%E7%83%A7%E6%9D%82%E8%8F%9C_0.png?itok=GztOgVwy"
+          "image": "/menu/1401559.png"
         },
         {
           "id": "1401561",
           "name": "140. Prawns Chop Suey 虾什碎",
           "description": "",
           "price": 25.4,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/140.%20Prawns%20Chop%20Suey%20%E8%99%BE%E4%BB%80%E7%A2%8E.png?itok=0PjYxmZS"
+          "image": "/menu/1401561.png"
         }
       ]
     },
@@ -533,42 +548,42 @@
           "name": "Plain Congee 明火白粥",
           "description": "",
           "price": 10.88,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Plain%20Congee%20%E6%98%8E%E7%81%AB%E7%99%BD%E7%B2%A5_0.png?itok=Se33sUT8"
+          "image": "/menu/1402132.png"
         },
         {
           "id": "1402135",
           "name": "Seafood Congee 海鲜粥",
           "description": "",
           "price": 16.93,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Seafood%20Congee%20%E6%B5%B7%E9%B2%9C%E7%B2%A5_0.png?itok=e0DMIhDR"
+          "image": "/menu/1402135.png"
         },
         {
           "id": "1402139",
           "name": "Slices Beef Congee 滑牛片粥",
           "description": "",
           "price": 15.72,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Slices%20Beef%20Congee%20%E6%BB%91%E7%89%9B%E7%89%87%E7%B2%A5.png?itok=SzbMofG7"
+          "image": "/menu/1402139.png"
         },
         {
           "id": "1402142",
           "name": "Minced Beef Congee 碎牛粥",
           "description": "",
           "price": 15.72,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Minced%20Beef%20Congee%20%E7%A2%8E%E7%89%9B%E7%B2%A5.png?itok=jE2U2orh"
+          "image": "/menu/1402142.png"
         },
         {
           "id": "1402145",
           "name": "Shredded Pork & Century Egg Congee 皮蛋瘦肉粥",
           "description": "",
           "price": 14.51,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Shredded%20Pork%20%26%20Century%20Egg%20Congee%20%E7%9A%AE%E8%9B%8B%E7%98%A6%E8%82%89%E7%B2%A5_0.png?itok=DU9MSAcQ"
+          "image": "/menu/1402145.png"
         },
         {
           "id": "1402148",
           "name": "Slices Fish Congee 鱼柳粥",
           "description": "",
           "price": 15.72,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Slices%20Fish%20Congee%20%E9%B1%BC%E6%9F%B3%E7%B2%A5_0.png?itok=qocaOSRq"
+          "image": "/menu/1402148.png"
         }
       ]
     },
@@ -582,21 +597,21 @@
           "name": "Combo A",
           "description": "Chicken Chow Mein\n\nBeef Chop Suey\n\nSweet & Sour Pork",
           "price": 24.63,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Combo%20A_1.png?itok=sG9Zcqkj"
+          "image": "/menu/1401513.png"
         },
         {
           "id": "1401512",
           "name": "Combo B",
           "description": "Chicken Chow Mein\n\nEgg Fried Rice\n\nSweet & Sour Pork\n\nVeggie Spring Roll",
           "price": 26.61,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Combo%20B_2.png?itok=xg4WvmIP"
+          "image": "/menu/1401512.png"
         },
         {
           "id": "1401514",
           "name": "Combo C",
           "description": "Chicken Chow Mein\n\nDeep Fried Prawns\n\nSweet & Sour Pork\n\nVeggie Spring Roll",
           "price": 26.61,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Combo%20C_2.png?itok=l7WD2EBm"
+          "image": "/menu/1401514.png"
         }
       ]
     },
@@ -610,63 +625,63 @@
           "name": "Dinner for 2",
           "description": "2 spring rolls, chicken chow mein, Pan Fried Mixed Vegetable, Sweet & Sour Pork",
           "price": 49.5,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Dinner%20for%202_1.png?itok=MSC9zKJi"
+          "image": "/menu/1401551.png"
         },
         {
           "id": "1401550",
           "name": "Dinner for 3",
           "description": "3 spring rolls, chicken chow mein(L), House Special Fried Rice (L), Pan Fried Mixed Vegetable, Sweet & Sour Pork",
           "price": 70.4,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Dinner%20for%203_1.png?itok=kabV946q"
+          "image": "/menu/1401550.png"
         },
         {
           "id": "1401552",
           "name": "Dinner for 4",
           "description": "4 spring rolls, Chicken Chowmein (L), House Special Fried Rice (L),Pan Fried Mixed Vegetable, Ginger Pork, Sweet & Sour Pork",
           "price": 97.9,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Dinner%20for%204_1.png?itok=ZSxVzju-"
+          "image": "/menu/1401552.png"
         },
         {
           "id": "1401549",
           "name": "Dinner for 5",
           "description": "5 spring rolls, Chicken Chow Mein (L), House Special Fried Rice (L), Pan Fried Mixed Vegetable, Dry Garlic Boneless Pork, Sweet & Sour Pork, Sweet & Sour Chicken Balls",
           "price": 108.9,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Dinner%20for%205_0.png?itok=S2j5H5wn"
+          "image": "/menu/1401549.png"
         },
         {
           "id": "1401554",
           "name": "Dinner for 6",
           "description": "6 spring rolls, Chow Mein (L), House Special Fried Rice (L), Pan Fried Mixed Vegetable, Deep Fried Prawns, Sweet & Sour Pork, Deep Fried Almond Chicken, Salt & Pepper Spareribs",
           "price": 130.9,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Dinner%20for%206_0.png?itok=SFHRmCnO"
+          "image": "/menu/1401554.png"
         },
         {
           "id": "1401553",
           "name": "Dinner for 7",
           "description": "2 Chicken Chow Mein (L), 2 House Special Fried Rice (L), Pan Fried Mixed Vegetable, Sweet & Sour Pork, Ginger Chicken, Deep Fried Prawns, Dry Garlic Boneless Pork",
           "price": 151.8,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Dinner%20for%207_0.png?itok=U0z-sCBC"
+          "image": "/menu/1401553.png"
         },
         {
           "id": "1401556",
           "name": "Dinner for 8",
           "description": "8 spring rolls, 2 Chicken Chow Mein (L), 2 House Special Fried Rice (L), Pan Fried Mixed Vegetable, Dry Garlic Boneless Pork, Deep Fried Prawns, Ginger Beef, Sweet & Sour Pork",
           "price": 179.3,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Dinner%20for%208_0.png?itok=NaSMn8vJ"
+          "image": "/menu/1401556.png"
         },
         {
           "id": "1401557",
           "name": "Dinner for 9",
           "description": "9 spring rolls, 2 House Special Chow Mein (L), 2 House Special Fried Rice (L), Pan Fried Mixed Vegetable, Sweet & Sour Pork, Deep Fried Prawns, Sweet & Sour Chicken Balls, Ginger Beef, Salt & Pepper Fish",
           "price": 200.2,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Dinner%20for%209_0.png?itok=KKF0Xl1_"
+          "image": "/menu/1401557.png"
         },
         {
           "id": "1401555",
           "name": "Dinner for 10",
           "description": "10 spring rolls, 2 House Special Chow Mein (L), 2 House Special Fried Rice (L), Pan Fried Mixed Vegetable, Sweet & Sour Pork, Deep Fried Prawns, Dry Garlic Boneless Pork, Salt & Pepper Fish, Sweet & Sour Chicken Balls, Ginger Beef",
           "price": 218.9,
-          "image": "https://app1.restolabs.com/sites/default/files/styles/api_item_pic/public/4214118/Dinner%20for%2010_1.png?itok=QC3PYZaE"
+          "image": "/menu/1401555.png"
         }
       ]
     }

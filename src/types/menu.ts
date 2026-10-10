@@ -13,11 +13,20 @@ export interface MenuCategory {
   items: MenuItem[];
 }
 
+export interface RestaurantHours {
+  day: string;
+  hours: string;
+  note?: string;
+}
+
 export interface MenuData {
   restaurant: {
     name: string;
     logo: string;
     address: string;
+    phone: string;
+    mapsUrl: string;
+    hours: RestaurantHours[];
   };
   categories: MenuCategory[];
 }

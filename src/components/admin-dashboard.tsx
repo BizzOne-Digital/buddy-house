@@ -89,17 +89,17 @@ export function AdminDashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-100 text-zinc-900">
+    <div className="min-h-screen w-full max-w-[100vw] overflow-x-hidden bg-zinc-100 text-zinc-900">
       <audio ref={audioRef} src="/notification.mp3" preload="auto" />
-      <header className="border-b bg-white px-6 py-4">
-        <div className="mx-auto flex max-w-5xl items-center justify-between">
-          <div>
-            <h1 className="text-xl font-bold">Orders</h1>
-            <p className="text-sm text-zinc-500">
+      <header className="border-b bg-white px-3 py-3 sm:px-6 sm:py-4">
+        <div className="mx-auto flex max-w-5xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
+            <h1 className="text-lg font-bold sm:text-xl">Orders</h1>
+            <p className="text-xs text-zinc-500 sm:text-sm">
               New paid orders play a sound · polls every 4s
             </p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={playNotification}
@@ -118,7 +118,7 @@ export function AdminDashboard() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-6 py-8">
+      <main className="mx-auto max-w-5xl px-3 py-6 sm:px-6 sm:py-8">
         {loading ? (
           <p>Loading orders…</p>
         ) : orders.length === 0 ? (
@@ -128,10 +128,10 @@ export function AdminDashboard() {
             {orders.map((order) => (
               <li
                 key={order._id}
-                className="rounded-xl border bg-white p-5 shadow-sm"
+                className="min-w-0 rounded-xl border bg-white p-4 shadow-sm sm:p-5"
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-bold text-[#e10600]">
                       #{order.orderNumber}
                     </p>
@@ -151,8 +151,8 @@ export function AdminDashboard() {
                 </div>
                 <ul className="mt-3 border-t pt-3 text-sm">
                   {order.items.map((item, i) => (
-                    <li key={i} className="flex justify-between gap-2">
-                      <span>
+                    <li key={i} className="flex justify-between gap-2 break-words">
+                      <span className="min-w-0 pr-2">
                         {item.quantity}× {item.name}
                       </span>
                       <span>{formatCurrency(item.price * item.quantity)}</span>
