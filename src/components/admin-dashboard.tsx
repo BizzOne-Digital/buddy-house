@@ -1,0 +1,169 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { formatCurrency } from "@/lib/orders";
+
+interface OrderRow {
+  _id: string;
+  orderNumber: string;
+  customerName: string;
+  customerPhone: string;
+  subtotal: number;
+  status: string;
+  paidAt?: string;
+  createdAt: string;
+  items: { name: string; quantity: number; price: number }[];
+}
+
+export function AdminDashboard() {
+  const [orders, setOrders] = useState<OrderRow[]>([]);
+  const [loading, setLoading] = useState(true);
+  const lastPollRef = useRef(new Date().toISOString());
+  const knownPaidIds = useRef<Set<string>>(new Set());
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const initialized = useRef(false);
+
+  const playNotification = useCallback(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.currentTime = 0;
+    audio.play().catch(() => {
+      /* browser may block until user interaction */
+    });
+  }, []);
+
+  const fetchOrders = useCallback(async (since?: string) => {
+    const qs = since ? `?since=${encodeURIComponent(since)}` : "";
+    const res = await fetch(`/api/admin/orders${qs}`);
+    if (!res.ok) return null;
+    const data = await res.json();
+    return data.orders as OrderRow[];
+  }, []);
+
+  const loadAll = useCallback(async () => {
+    const list = await fetchOrders();
+    if (list) {
+      setOrders(list);
+      list.forEach((o) => knownPaidIds.current.add(o._id));
+    }
+    setLoading(false);
+    initialized.current = true;
+  }, [fetchOrders]);
+
+  useEffect(() => {
+    loadAll();
+  }, [loadAll]);
+
+  useEffect(() => {
+    const interval = setInterval(async () => {
+      const since = lastPollRef.current;
+      const newPaid = await fetchOrders(since);
+      if (!newPaid?.length) return;
+
+      const fresh = newPaid.filter((o) => !knownPaidIds.current.has(o._id));
+      if (fresh.length && initialized.current) {
+        playNotification();
+      }
+
+      fresh.forEach((o) => knownPaidIds.current.add(o._id));
+      if (fresh.length) {
+        setOrders((prev) => {
+          const ids = new Set(prev.map((p) => p._id));
+          const merged = [...fresh.filter((f) => !ids.has(f._id)), ...prev];
+          return merged.sort(
+            (a, b) =>
+              new Date(b.paidAt || b.createdAt).getTime() -
+              new Date(a.paidAt || a.createdAt).getTime()
+          );
+        });
+      }
+      lastPollRef.current = new Date().toISOString();
+    }, 4000);
+
+    return () => clearInterval(interval);
+  }, [fetchOrders, playNotification]);
+
+  const handleLogout = async () => {
+    await fetch("/api/admin/logout", { method: "POST" });
+    window.location.href = "/admin/login";
+  };
+
+  return (
+    <div className="min-h-screen bg-zinc-100 text-zinc-900">
+      <audio ref={audioRef} src="/notification.mp3" preload="auto" />
+      <header className="border-b bg-white px-6 py-4">
+        <div className="mx-auto flex max-w-5xl items-center justify-between">
+          <div>
+            <h1 className="text-xl font-bold">Orders</h1>
+            <p className="text-sm text-zinc-500">
+              New paid orders play a sound · polls every 4s
+            </p>
+          </div>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={playNotification}
+              className="rounded-lg border px-3 py-2 text-sm"
+            >
+              Test sound
+            </button>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="rounded-lg bg-zinc-900 px-3 py-2 text-sm text-white"
+            >
+              Log out
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-5xl px-6 py-8">
+        {loading ? (
+          <p>Loading orders…</p>
+        ) : orders.length === 0 ? (
+          <p className="text-zinc-500">No paid orders yet.</p>
+        ) : (
+          <ul className="space-y-4">
+            {orders.map((order) => (
+              <li
+                key={order._id}
+                className="rounded-xl border bg-white p-5 shadow-sm"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <p className="font-bold text-[#e10600]">
+                      #{order.orderNumber}
+                    </p>
+                    <p className="font-medium">{order.customerName}</p>
+                    <p className="text-sm text-zinc-500">{order.customerPhone}</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-lg font-bold">
+                      {formatCurrency(order.subtotal)}
+                    </p>
+                    <p className="text-xs text-zinc-500">
+                      {order.paidAt
+                        ? new Date(order.paidAt).toLocaleString()
+                        : new Date(order.createdAt).toLocaleString()}
+                    </p>
+                  </div>
+                </div>
+                <ul className="mt-3 border-t pt-3 text-sm">
+                  {order.items.map((item, i) => (
+                    <li key={i} className="flex justify-between gap-2">
+                      <span>
+                        {item.quantity}× {item.name}
+                      </span>
+                      <span>{formatCurrency(item.price * item.quantity)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        )}
+      </main>
+    </div>
+  );
+}
