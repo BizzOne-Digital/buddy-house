@@ -1,11 +1,32 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { connectDB } from "@/lib/mongodb";
+import { markOrderPaid } from "@/lib/mark-order-paid";
 import { generateOrderNumber } from "@/lib/orders";
+import { calculateOrderTotals, TAX_RATE } from "@/lib/pricing";
 import { Order } from "@/models/Order";
 
 const stripeSecret = process.env.STRIPE_SECRET_KEY;
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const STRIPE_SITE_NAME =
+  process.env.STRIPE_SITE_LABEL || "Buddy House Chinese Restaurant";
+
+function buildStripeMetadata(params: {
+  orderId: string;
+  orderNumber: string;
+  customerName: string;
+  customerPhone: string;
+}) {
+  return {
+    site_name: "Buddy House",
+    restaurant: STRIPE_SITE_NAME,
+    source: "buddyhouse-online-order",
+    order_id: params.orderId,
+    order_number: params.orderNumber,
+    customer_name: params.customerName,
+    customer_phone: params.customerPhone,
+  };
+}
 
 interface CheckoutBody {
   customerName: string;
@@ -35,10 +56,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const subtotal = body.items.reduce(
-      (s, i) => s + i.price * i.quantity,
-      0
-    );
+    const totals = calculateOrderTotals(body.items);
 
     await connectDB();
 
@@ -50,53 +68,84 @@ export async function POST(request: Request) {
       customerPhone: body.customerPhone,
       pickupNotes: body.pickupNotes || "",
       items: body.items,
-      subtotal,
+      subtotal: totals.subtotal,
+      taxRate: TAX_RATE,
+      taxAmount: totals.taxAmount,
+      total: totals.total,
       status: "pending",
     });
 
     if (!stripeSecret) {
-      await Order.findByIdAndUpdate(order._id, {
-        status: "paid",
-        paidAt: new Date(),
-      });
+      await markOrderPaid(order._id.toString());
       return NextResponse.json({
         demoMode: true,
         orderNumber,
-        orderId: order._id.toString(),
+        redirectUrl: `${siteUrl}/order/success?orderNumber=${encodeURIComponent(orderNumber)}&demo=1`,
       });
     }
 
     const stripe = new Stripe(stripeSecret);
 
-    const session = await stripe.checkout.sessions.create({
-      mode: "payment",
-      customer_email: body.customerEmail,
-      line_items: body.items.map((item) => ({
+    const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] =
+      body.items.map((item) => ({
         quantity: item.quantity,
         price_data: {
           currency: "cad",
           unit_amount: Math.round(item.price * 100),
           product_data: { name: item.name },
         },
-      })),
-      metadata: {
-        orderId: order._id.toString(),
-        orderNumber,
+      }));
+
+    if (totals.taxCents > 0) {
+      lineItems.push({
+        quantity: 1,
+        price_data: {
+          currency: "cad",
+          unit_amount: totals.taxCents,
+          product_data: {
+            name: `Tax (${Math.round(TAX_RATE * 100)}%)`,
+          },
+        },
+      });
+    }
+
+    const orderId = order._id.toString();
+    const stripeMetadata = buildStripeMetadata({
+      orderId,
+      orderNumber,
+      customerName: body.customerName,
+      customerPhone: body.customerPhone,
+    });
+
+    const session = await stripe.checkout.sessions.create({
+      mode: "payment",
+      customer_email: body.customerEmail,
+      phone_number_collection: { enabled: false },
+      client_reference_id: orderNumber,
+      line_items: lineItems,
+      metadata: stripeMetadata,
+      payment_intent_data: {
+        metadata: stripeMetadata,
+        description: `Buddy House — Order ${orderNumber}`,
       },
-      success_url: `${siteUrl}/?order=success&orderNumber=${orderNumber}`,
-      cancel_url: `${siteUrl}/?order=cancelled`,
+      success_url: `${siteUrl}/order/success?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${siteUrl}/order/cancelled`,
     });
 
     await Order.findByIdAndUpdate(order._id, {
       stripeSessionId: session.id,
     });
 
+    if (!session.url) {
+      return NextResponse.json(
+        { error: "Could not start Stripe checkout" },
+        { status: 500 }
+      );
+    }
+
     return NextResponse.json({ url: session.url });
   } catch (err) {
     console.error(err);
-    return NextResponse.json(
-      { error: "Checkout failed" },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: "Checkout failed" }, { status: 500 });
   }
 }

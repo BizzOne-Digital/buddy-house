@@ -9,7 +9,8 @@
     "lint": "eslint",
     "scrape-menu": "node scripts/scrape-menu.mjs",
     "seed": "node --env-file=.env.local scripts/seed.mjs",
-    "favicon": "node scripts/generate-favicon.mjs"
+    "favicon": "node scripts/generate-favicon.mjs",
+    "test:stripe-metadata": "node --env-file=.env.local scripts/test-stripe-metadata.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
-import { connectDB } from "@/lib/mongodb";
-import { Order } from "@/models/Order";
+import { markOrderPaid } from "@/lib/mark-order-paid";
 
 export async function POST(request: Request) {
   const stripeSecret = process.env.STRIPE_SECRET_KEY;
@@ -32,15 +31,11 @@ export async function POST(request: Request) {
 
   if (event.type === "checkout.session.completed") {
     const session = event.data.object as Stripe.Checkout.Session;
-    const orderId = session.metadata?.orderId;
+    const orderId =
+      session.metadata?.order_id || session.metadata?.orderId;
 
-    if (orderId) {
-      await connectDB();
-      await Order.findByIdAndUpdate(orderId, {
-        status: "paid",
-        paidAt: new Date(),
-        stripeSessionId: session.id,
-      });
+    if (orderId && session.payment_status === "paid") {
+      await markOrderPaid(orderId, session.id);
     }
   }
 

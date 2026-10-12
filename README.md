@@ -29,9 +29,22 @@ npm run dev
 node scripts/scrape-menu.mjs
 ```
 
-## Stripe webhook (production)
+## Stripe checkout flow
 
-Point Stripe to `POST /api/webhooks/stripe` and set `STRIPE_WEBHOOK_SECRET`.
+1. Customer fills cart → **Checkout** → name/email/phone → **Pay now**
+2. Redirect to **Stripe Checkout** (subtotal + **13% tax** line item)
+3. After payment → `/order/success` thank-you page (cart cleared)
+4. Order saved as **pending**, then **paid** via webhook and/or success-page confirm
+5. Admin `/admin` shows orders with **paid** status and total (incl. tax)
+
+### Stripe setup
+
+1. Add `STRIPE_SECRET_KEY` (test: `sk_test_...`) to `.env.local`
+2. **Production webhook:** Stripe Dashboard → Webhooks → `https://yourdomain.com/api/webhooks/stripe` → event `checkout.session.completed` → copy `STRIPE_WEBHOOK_SECRET`
+3. **Local webhook:** `stripe listen --forward-to localhost:3000/api/webhooks/stripe` and use the printed `whsec_...`
+4. Set `NEXT_PUBLIC_SITE_URL` to your site URL (required for Stripe return URLs)
+
+Without Stripe keys, checkout runs in **demo mode** (skips Stripe, marks order paid).
 
 ## Production
 

@@ -9,6 +9,8 @@ interface OrderRow {
   customerName: string;
   customerPhone: string;
   subtotal: number;
+  taxAmount?: number;
+  total?: number;
   status: string;
   paidAt?: string;
   createdAt: string;
@@ -139,9 +141,23 @@ export function AdminDashboard() {
                     <p className="text-sm text-zinc-500">{order.customerPhone}</p>
                   </div>
                   <div className="text-right">
+                    <span
+                      className={`mb-1 inline-block rounded-full px-2 py-0.5 text-xs font-semibold uppercase ${
+                        order.status === "paid"
+                          ? "bg-green-100 text-green-800"
+                          : "bg-amber-100 text-amber-800"
+                      }`}
+                    >
+                      {order.status}
+                    </span>
                     <p className="text-lg font-bold">
-                      {formatCurrency(order.subtotal)}
+                      {formatCurrency(order.total ?? order.subtotal)}
                     </p>
+                    {order.taxAmount != null && order.taxAmount > 0 && (
+                      <p className="text-xs text-zinc-500">
+                        incl. tax {formatCurrency(order.taxAmount)}
+                      </p>
+                    )}
                     <p className="text-xs text-zinc-500">
                       {order.paidAt
                         ? new Date(order.paidAt).toLocaleString()

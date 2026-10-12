@@ -17,6 +17,9 @@ export interface IOrder {
   customerPhone: string;
   items: IOrderItem[];
   subtotal: number;
+  taxRate: number;
+  taxAmount: number;
+  total: number;
   status: OrderStatus;
   stripeSessionId?: string;
   pickupNotes?: string;
@@ -43,6 +46,9 @@ const OrderSchema = new Schema<IOrder>(
     customerPhone: { type: String, required: true },
     items: { type: [OrderItemSchema], required: true },
     subtotal: { type: Number, required: true },
+    taxRate: { type: Number, default: 0.13 },
+    taxAmount: { type: Number, required: true },
+    total: { type: Number, required: true },
     status: {
       type: String,
       enum: ["pending", "paid", "cancelled"],

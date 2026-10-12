@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import Image from "next/image";
 import type { MenuData } from "@/types/menu";
 import { useCart } from "@/context/cart-context";
@@ -11,23 +11,13 @@ export function StoreClient({ menu }: { menu: MenuData }) {
   const [activeCategoryId, setActiveCategoryId] = useState(
     menu.categories[0]?.id ?? ""
   );
-  const { itemCount, setIsOpen, clearCart } = useCart();
+  const { itemCount, setIsOpen } = useCart();
   const activeCategory = useMemo(
     () =>
       menu.categories.find((c) => c.id === activeCategoryId) ??
       menu.categories[0],
     [menu.categories, activeCategoryId]
   );
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("order") === "success") {
-      clearCart();
-      const num = params.get("orderNumber");
-      if (num) alert(`Thank you! Order #${num} is confirmed.`);
-      window.history.replaceState({}, "", "/");
-    }
-  }, []);
 
   const selectCategory = (id: string) => {
     setActiveCategoryId(id);

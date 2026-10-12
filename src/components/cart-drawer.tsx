@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Image from "next/image";
 import { useCart } from "@/context/cart-context";
 import { formatCurrency } from "@/lib/orders";
+import { calculateOrderTotals, TAX_RATE } from "@/lib/pricing";
 
 export function CartDrawer() {
   const {
@@ -13,7 +14,6 @@ export function CartDrawer() {
     setIsOpen,
     updateQuantity,
     removeItem,
-    clearCart,
   } = useCart();
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -24,6 +24,14 @@ export function CartDrawer() {
     customerPhone: "",
     pickupNotes: "",
   });
+
+  const totals = useMemo(
+    () =>
+      calculateOrderTotals(
+        lines.map((l) => ({ price: l.price, quantity: l.quantity }))
+      ),
+    [lines]
+  );
 
   const handleCheckout = async () => {
     setError("");
@@ -47,17 +55,15 @@ export function CartDrawer() {
         setError(data.error || "Checkout failed");
         return;
       }
-      if (data.demoMode) {
-        clearCart();
-        setCheckoutOpen(false);
-        setIsOpen(false);
-        alert(`Order placed! #${data.orderNumber} (demo mode — marked paid)`);
+      if (data.demoMode && data.redirectUrl) {
+        window.location.href = data.redirectUrl;
         return;
       }
       if (data.url) {
-        clearCart();
         window.location.href = data.url;
+        return;
       }
+      setError("Could not start payment. Check Stripe configuration.");
     } catch {
       setError("Network error. Please try again.");
     } finally {
@@ -66,6 +72,9 @@ export function CartDrawer() {
   };
 
   if (!isOpen) return null;
+
+  const inputClass =
+    "w-full rounded-lg border border-white/20 bg-black/40 px-3 py-2.5 text-sm text-white placeholder:text-white/40 outline-none focus:border-[#e10600]";
 
   return (
     <div className="fixed inset-0 z-50 flex h-[100dvh] max-h-[100dvh] w-full max-w-[100vw] justify-end overflow-hidden">
@@ -153,9 +162,19 @@ export function CartDrawer() {
         </div>
 
         <div className="border-t border-white/10 p-4">
-          <div className="mb-4 flex justify-between text-lg font-semibold">
-            <span>Subtotal</span>
-            <span>{formatCurrency(subtotal)}</span>
+          <div className="mb-3 space-y-1 text-sm">
+            <div className="flex justify-between text-white/70">
+              <span>Subtotal</span>
+              <span>{formatCurrency(subtotal)}</span>
+            </div>
+            <div className="flex justify-between text-white/70">
+              <span>Tax ({Math.round(TAX_RATE * 100)}%)</span>
+              <span>{formatCurrency(totals.taxAmount)}</span>
+            </div>
+            <div className="flex justify-between text-lg font-semibold">
+              <span>Total</span>
+              <span>{formatCurrency(totals.total)}</span>
+            </div>
           </div>
 
           {!checkoutOpen ? (
@@ -169,8 +188,11 @@ export function CartDrawer() {
             </button>
           ) : (
             <div className="space-y-3">
+              <p className="text-xs text-white/50">
+                You&apos;ll enter card details securely on Stripe.
+              </p>
               <input
-                className="w-full rounded-lg border border-white/15 bg-black/30 px-3 py-2 text-sm"
+                className={inputClass}
                 placeholder="Full name"
                 value={form.customerName}
                 onChange={(e) =>
@@ -178,7 +200,7 @@ export function CartDrawer() {
                 }
               />
               <input
-                className="w-full rounded-lg border border-white/15 bg-black/30 px-3 py-2 text-sm"
+                className={inputClass}
                 placeholder="Email"
                 type="email"
                 value={form.customerEmail}
@@ -187,7 +209,7 @@ export function CartDrawer() {
                 }
               />
               <input
-                className="w-full rounded-lg border border-white/15 bg-black/30 px-3 py-2 text-sm"
+                className={inputClass}
                 placeholder="Phone"
                 value={form.customerPhone}
                 onChange={(e) =>
@@ -195,7 +217,7 @@ export function CartDrawer() {
                 }
               />
               <textarea
-                className="w-full rounded-lg border border-white/15 bg-black/30 px-3 py-2 text-sm"
+                className={inputClass}
                 placeholder="Pickup notes (optional)"
                 rows={2}
                 value={form.pickupNotes}
@@ -210,7 +232,7 @@ export function CartDrawer() {
                 onClick={handleCheckout}
                 className="w-full rounded-full bg-[#e10600] py-3 font-semibold disabled:opacity-40"
               >
-                {loading ? "Processing…" : "Pay & place order"}
+                {loading ? "Redirecting to Stripe…" : "Pay now"}
               </button>
               <button
                 type="button"
