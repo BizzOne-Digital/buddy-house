@@ -80,9 +80,31 @@ Set the same variables as `.env.local` on your host (Vercel, Railway, VPS, etc.)
 4. Strong `ADMIN_PASSWORD` and unique `ADMIN_AUTH_SECRET`
 5. Optional: `npm run seed` once against production DB for menu snapshot (not required for store; menu is in `src/data/menu.json`)
 
-### Deploy (Vercel example)
+### Deploy (Vercel — recommended)
 
-1. Import repo / folder `buddy-house`
-2. Framework: Next.js
-3. Add all env vars above
-4. Deploy — build command: `npm run build`, output: Next.js default
+**Git push alone does not deploy.** You must connect the GitHub repo to a host.
+
+1. Go to [vercel.com](https://vercel.com) → **Add New Project** → import `BizzOne-Digital/jun11`
+2. **Root Directory:** leave empty (`.` — `package.json` is at repo root)
+3. Framework: **Next.js** (auto-detected)
+4. **Environment Variables** — add every variable from `.env.local` (Production + Preview):
+   - `MONGODB_URI`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_AUTH_SECRET`
+   - `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`
+   - `NEXT_PUBLIC_SITE_URL` = your Vercel URL, e.g. `https://jun11.vercel.app` or custom domain
+5. Click **Deploy**
+6. After deploy: Stripe webhook URL = `https://YOUR-DOMAIN/api/webhooks/stripe`
+
+Each **push to `main`** triggers a new Vercel deployment if the project is linked.
+
+### GitHub Actions
+
+`.github/workflows/ci.yml` runs `npm run build` on push. Check the **Actions** tab on GitHub if deploy fails.
+
+### Deploy not updating?
+
+| Problem | Fix |
+|--------|-----|
+| Pushed but nothing happens | Connect repo on Vercel (or Netlify/Railway), not only GitHub |
+| Build fails on Vercel | Open failed deployment → **Build Logs**; add missing env vars |
+| Site loads but checkout/admin broken | Set production env vars on the host (not only `.env.local`) |
+| Wrong folder | Root Directory must be `.` if this app is the whole repo |

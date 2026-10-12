@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+        env:
+          # Placeholders so build does not require real secrets in GitHub
+          MONGODB_URI: mongodb://127.0.0.1:27017/buddy-house-ci
+          ADMIN_EMAIL: ci@example.com
+          ADMIN_PASSWORD: ci-password
+          ADMIN_AUTH_SECRET: ci-auth-secret-minimum-32-characters-long
+          NEXT_PUBLIC_SITE_URL: https://example.com
