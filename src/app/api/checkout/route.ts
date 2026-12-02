@@ -8,6 +8,7 @@ import { Order } from "@/models/Order";
 
 const stripeSecret = process.env.STRIPE_SECRET_KEY;
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const COMMISSION_RATE = 0.2;
 const STRIPE_SITE_NAME =
   process.env.STRIPE_SITE_LABEL || "Buddy House Chinese Restaurant";
 
@@ -84,6 +85,15 @@ export async function POST(request: Request) {
       });
     }
 
+    const connectedAccountId = process.env.STRIPE_CONNECTED_ACCOUNT_ID;
+    if (!connectedAccountId) {
+      console.error("STRIPE_CONNECTED_ACCOUNT_ID is not set");
+      return NextResponse.json(
+        { error: "Payments are not configured" },
+        { status: 500 }
+      );
+    }
+
     const stripe = new Stripe(stripeSecret);
 
     const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] =
@@ -127,6 +137,12 @@ export async function POST(request: Request) {
       payment_intent_data: {
         metadata: stripeMetadata,
         description: `Buddy House — Order ${orderNumber}`,
+        // Destination charge: funds go to the connected account,
+        // platform keeps the 20% commission.
+        application_fee_amount: Math.round(
+          totals.totalCents * COMMISSION_RATE
+        ),
+        transfer_data: { destination: connectedAccountId },
       },
       success_url: `${siteUrl}/order/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${siteUrl}/order/cancelled`,

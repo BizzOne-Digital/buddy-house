@@ -53,6 +53,8 @@ export function AdminDashboard() {
   }, [fetchOrders]);
 
   useEffect(() => {
+    // Initial data fetch on mount.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     loadAll();
   }, [loadAll]);
 
